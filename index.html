@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#fff7ee" />
+    <meta name="description" content="Creamy Bites Cafe – see every dish in 3D and on your table with augmented reality. No app needed." />
+    <title>Creamy Bites · AR Menu</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <canvas id="scene" class="is-loading" aria-label="3D view of the selected dish. Drag to rotate."></canvas>
+
+    <!-- Everything below is also the WebXR DOM overlay shown on top of the camera. -->
+    <div id="overlay" class="overlay" data-mode="start">
+      <div class="ar-gesture" aria-hidden="true"></div>
+
+      <header class="topbar">
+        <button class="icon-btn close-ar" type="button" aria-label="Exit AR camera" data-icon="close"></button>
+        <div class="brand">
+          <span data-logo></span>
+          <span>Creamy Bites<small>Cafe · AR Menu</small></span>
+        </div>
+        <button class="pill-btn menu-btn" type="button" aria-haspopup="dialog" aria-controls="menu-sheet">
+          <span data-icon="menu"></span>Menu
+        </button>
+      </header>
+
+      <div class="stage-space">
+        <div class="model-loader" role="status">
+          <div class="spinner"></div>
+          <span class="model-loader__text">Preparing your dish…</span>
+        </div>
+      </div>
+
+      <!-- Start screen -->
+      <section class="start" aria-labelledby="start-title">
+        <h1 class="start__title" id="start-title">See it on <em>your table</em><br />before you order</h1>
+        <p class="start__lead">Point your camera at the table and our dishes appear right in front of you.</p>
+        <button class="btn-primary start__primary" type="button"></button>
+        <button class="btn-secondary start__secondary" type="button" hidden>Browse in 3D instead</button>
+        <p class="start__note"></p>
+      </section>
+
+      <!-- Menu panel: categories, details, swipe carousel -->
+      <section class="panel" aria-label="Menu">
+        <div class="ar-cta-wrap">
+          <button class="ar-cta" type="button" hidden><span data-icon="ar"></span>View on your table</button>
+          <p class="ar-note" hidden></p>
+        </div>
+        <nav class="chips" aria-label="Categories"></nav>
+        <article class="details" aria-live="off"></article>
+        <div class="carousel"></div>
+      </section>
+
+      <!-- AR status: hints over the camera, plus loading / permission cards -->
+      <div class="hud" data-state="idle">
+        <div class="scan-phone" aria-hidden="true"></div>
+        <div class="hud__pill" role="status"><span class="hud__icon"></span><span class="hud__text"></span></div>
+        <div class="hud__card" role="alertdialog" aria-modal="true" aria-labelledby="hud-title">
+          <div class="hud__card-inner"></div>
+        </div>
+      </div>
+
+      <!-- Full menu sheet -->
+      <div class="sheet-backdrop"></div>
+      <section class="sheet" id="menu-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title"></section>
+
+      <div class="sr-only" aria-live="polite" id="announcer"></div>
+    </div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
