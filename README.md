@@ -18,15 +18,30 @@ The site never shows a camera feed that only pretends to be AR. When real AR is 
 
 Browsers only allow the camera to start after a tap, so the first screen has a single **Open AR Menu** button. If camera access is blocked, the guest sees instructions, **Try again** and **Browse in 3D instead**.
 
-## Editing the menu
+## Admin panel (`/admin`)
 
-Everything lives in **`src/data/menu.js`** (name, category, price, description, currency). To add a dish:
+Staff sign in at **`https://your-site/admin/`** with the admin password. Guests never see a login; it only exists for staff.
 
-1. Add `public/models/<id>.glb`, real-world scale in metres. Optionally add `<id>.usdz` for iPhone; if it is missing, the site converts the GLB in the browser.
-2. Add `public/thumbs/<id>.webp` (square photo or render).
-3. Add an `item(...)` line in `menu.js`.
+- **Add a dish:** upload the **.glb** file (drag & drop or choose a file), then enter the name, category, price and description. The admin page:
+  - shows a 3D preview you can rotate
+  - shows the size the dish will appear on the table, with a **Real width (cm)** box to fix models that weren't made in metres
+  - makes the menu picture from the 3D model (or you can upload a photo)
+  - makes the iPhone AR file (USDZ) automatically
+- **Edit or delete** any dish, change the order with ↑ ↓, and replace its 3D model at any time.
+- **Link:** each dish has a link (`/?dish=<id>`) that opens the menu straight on that dish, with a QR code to download.
+- **Categories:** add, rename, reorder or delete them. Empty categories are hidden from guests.
+- **Settings:** currency symbol. There is also a download for the table QR code for the whole menu.
 
-For the most realistic results, use photogrammetry scans of the real dishes (exported as GLB, about 300 KB or less).
+Changes go live as soon as you save. If two people edit at once, the second save is refused and the latest menu is reloaded, so nobody overwrites anyone else's changes.
+
+Data is stored in `DATA_DIR` (default `./data`):
+- `menu.json` holds the menu.
+- `uploads/models` holds uploaded models.
+- `uploads/thumbs` holds pictures.
+
+On first start, `menu.json` is copied from `public/menu.json` (the 12 starter dishes). Old uploads that no menu item uses any more are cleaned up automatically.
+
+**Tips for GLB files:** keep them under about 5 MB for fast loading on phones. Model the dish at real size if you can (glTF uses metres). If you can't, set the real width in the admin.
 
 ### The included models
 
@@ -39,20 +54,38 @@ npm run assets -- pizza   # only ids containing "pizza"
 
 (The first time on a new machine you may need `npx playwright install chromium`.)
 
-## Development
+## Running it
 
 ```bash
 npm install
-npm run dev          # http://localhost:5173
-npm run dev:https    # HTTPS on your Wi-Fi network, so you can test the camera/AR on a phone
-npm run build        # production build in dist/
+npm run dev          # http://localhost:3000  (admin password in dev: creamybites)
+npm run dev:https    # same over HTTPS on your Wi-Fi network, to test the camera/AR on a phone
 ```
+
+Production:
+
+```bash
+npm run build
+ADMIN_PASSWORD='choose-a-strong-one' npm start
+```
+
+| Variable | Meaning |
+| --- | --- |
+| `ADMIN_PASSWORD` | Password for `/admin` (**required** in production) |
+| `PORT` | Port to listen on (default 3000) |
+| `DATA_DIR` | Folder for the menu and uploads (default `./data`). **Must be on persistent storage.** |
+| `TRUST_PROXY=1` | Set this when the server runs behind an HTTPS proxy or load balancer (most hosts), so login cookies are marked secure |
 
 ## Deploying (HTTPS is required for the camera)
 
-Any static HTTPS host works (GitHub Pages, Netlify, Vercel, Cloudflare Pages). Upload the `dist/` folder. The site uses relative paths, so it also works from a sub-folder.
+The admin panel needs a small Node.js server, so use a host that runs Node or Docker and provides a **persistent disk** for `DATA_DIR`. Examples: Railway or Fly.io with a volume, Render with a disk, or any VPS behind Caddy/Nginx for HTTPS.
 
-This repo includes `.github/workflows/deploy.yml` for **GitHub Pages**. Enable it under *Settings → Pages → Source: GitHub Actions*. It deploys on every push to `main`.
+```bash
+docker build -t creamy-bites .
+docker run -p 3000:3000 -e ADMIN_PASSWORD=change-me -e TRUST_PROXY=1 -v creamy-data:/data creamy-bites
+```
+
+If the disk isn't persistent, uploaded dishes disappear when the server restarts.
 
 ## Printing the QR code
 
@@ -66,7 +99,10 @@ This creates `qr/creamy-bites-menu-qr.svg` and `.png`, ready to print. Google Le
 
 ```
 index.html               page shell (also the WebXR DOM overlay)
-src/data/menu.js         menu data – the only file to edit for menu changes
+public/menu.json         starter menu (copied to DATA_DIR on first run)
+server/                  Node server: website, admin API, uploads, validation
+admin/ + src/admin/      admin panel (dish editor, 3D preview, thumbnails, USDZ export, links & QR)
+src/data/menu.js         loads menu.json for the guest site
 src/main.js              app flow: start → AR / 3D viewer, wiring
 src/components/          chips, swipeable details card, carousel, menu sheet, AR status HUD
 src/three/stage.js       renderer, lighting, animated dish display with soft shadows

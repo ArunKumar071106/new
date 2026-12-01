@@ -16,12 +16,14 @@ export function createRenderer(canvas) {
   return renderer;
 }
 
-let envMap = null;
+const envMaps = new WeakMap(); // one environment map per renderer (WebGL context)
 export function lightScene(scene, renderer) {
+  let envMap = envMaps.get(renderer);
   if (!envMap) {
     const pmrem = new THREE.PMREMGenerator(renderer);
     envMap = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
     pmrem.dispose();
+    envMaps.set(renderer, envMap);
   }
   scene.environment = envMap;
   scene.environmentIntensity = 0.9;

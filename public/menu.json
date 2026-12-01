@@ -1,0 +1,156 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-01T06:15:18.743Z",
+  "cafe": {
+    "name": "Creamy Bites",
+    "currency": "₹"
+  },
+  "categories": [
+    {
+      "id": "burgers",
+      "name": "Burgers"
+    },
+    {
+      "id": "pizza",
+      "name": "Pizza"
+    },
+    {
+      "id": "fries",
+      "name": "French Fries"
+    },
+    {
+      "id": "desserts",
+      "name": "Desserts"
+    },
+    {
+      "id": "drinks",
+      "name": "Drinks"
+    },
+    {
+      "id": "coffee",
+      "name": "Coffee"
+    }
+  ],
+  "items": [
+    {
+      "id": "classic-cheese-burger",
+      "category": "burgers",
+      "name": "Classic Cheese Burger",
+      "price": 189,
+      "description": "Juicy grilled patty, melted cheddar, fresh lettuce and tomato in a toasted sesame bun.",
+      "model": "models/classic-cheese-burger.glb",
+      "usdz": "models/classic-cheese-burger.usdz",
+      "thumbnail": "thumbs/classic-cheese-burger.webp"
+    },
+    {
+      "id": "double-smash-burger",
+      "category": "burgers",
+      "name": "Double Smash Burger",
+      "price": 279,
+      "description": "Two crispy-edged smashed patties with double cheese and our creamy house sauce.",
+      "model": "models/double-smash-burger.glb",
+      "usdz": "models/double-smash-burger.usdz",
+      "thumbnail": "thumbs/double-smash-burger.webp"
+    },
+    {
+      "id": "margherita-pizza",
+      "category": "pizza",
+      "name": "Margherita Pizza",
+      "price": 299,
+      "description": "Stone-baked crust, rich tomato sauce, fresh mozzarella and basil leaves.",
+      "model": "models/margherita-pizza.glb",
+      "usdz": "models/margherita-pizza.usdz",
+      "thumbnail": "thumbs/margherita-pizza.webp"
+    },
+    {
+      "id": "pepperoni-pizza",
+      "category": "pizza",
+      "name": "Pepperoni Pizza",
+      "price": 349,
+      "description": "Loaded with spicy pepperoni and golden, bubbling mozzarella.",
+      "model": "models/pepperoni-pizza.glb",
+      "usdz": "models/pepperoni-pizza.usdz",
+      "thumbnail": "thumbs/pepperoni-pizza.webp"
+    },
+    {
+      "id": "classic-salted-fries",
+      "category": "fries",
+      "name": "Classic Salted Fries",
+      "price": 119,
+      "description": "Crispy golden fries, lightly salted and served piping hot.",
+      "model": "models/classic-salted-fries.glb",
+      "usdz": "models/classic-salted-fries.usdz",
+      "thumbnail": "thumbs/classic-salted-fries.webp"
+    },
+    {
+      "id": "peri-peri-fries",
+      "category": "fries",
+      "name": "Peri Peri Fries",
+      "price": 139,
+      "description": "Our golden fries tossed in a smoky, tangy peri peri spice mix.",
+      "model": "models/peri-peri-fries.glb",
+      "usdz": "models/peri-peri-fries.usdz",
+      "thumbnail": "thumbs/peri-peri-fries.webp"
+    },
+    {
+      "id": "strawberry-cupcake",
+      "category": "desserts",
+      "name": "Strawberry Cupcake",
+      "price": 99,
+      "description": "Chocolate sponge topped with a swirl of strawberry cream and a fresh berry.",
+      "model": "models/strawberry-cupcake.glb",
+      "usdz": "models/strawberry-cupcake.usdz",
+      "thumbnail": "thumbs/strawberry-cupcake.webp"
+    },
+    {
+      "id": "choco-glazed-donut",
+      "category": "desserts",
+      "name": "Choco Glazed Donut",
+      "price": 89,
+      "description": "Soft, fluffy donut dipped in dark chocolate glaze with rainbow sprinkles.",
+      "model": "models/choco-glazed-donut.glb",
+      "usdz": "models/choco-glazed-donut.usdz",
+      "thumbnail": "thumbs/choco-glazed-donut.webp"
+    },
+    {
+      "id": "strawberry-milkshake",
+      "category": "drinks",
+      "name": "Strawberry Milkshake",
+      "price": 169,
+      "description": "Thick strawberry shake with whipped cream and a cherry on top.",
+      "model": "models/strawberry-milkshake.glb",
+      "usdz": "models/strawberry-milkshake.usdz",
+      "thumbnail": "thumbs/strawberry-milkshake.webp"
+    },
+    {
+      "id": "virgin-mojito",
+      "category": "drinks",
+      "name": "Virgin Mojito",
+      "price": 149,
+      "description": "Fresh lime, crushed mint and soda over plenty of ice.",
+      "model": "models/virgin-mojito.glb",
+      "usdz": "models/virgin-mojito.usdz",
+      "thumbnail": "thumbs/virgin-mojito.webp"
+    },
+    {
+      "id": "cappuccino",
+      "category": "coffee",
+      "name": "Cappuccino",
+      "price": 149,
+      "description": "Double espresso with silky steamed milk and latte art.",
+      "model": "models/cappuccino.glb",
+      "usdz": "models/cappuccino.usdz",
+      "thumbnail": "thumbs/cappuccino.webp"
+    },
+    {
+      "id": "iced-latte",
+      "category": "coffee",
+      "name": "Iced Latte",
+      "price": 179,
+      "description": "Chilled espresso poured over cold milk and ice.",
+      "model": "models/iced-latte.glb",
+      "usdz": "models/iced-latte.usdz",
+      "thumbnail": "thumbs/iced-latte.webp"
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 node_modules/
 dist/
 qr/
+data/
 .DS_Store

@@ -4,7 +4,7 @@ import '@fontsource-variable/fraunces/soft.css';
 import '@fontsource-variable/plus-jakarta-sans';
 import './styles/main.css';
 
-import { menu } from './data/menu.js';
+import { menu, loadMenu } from './data/menu.js';
 import { store } from './core/store.js';
 import { detectAR, isMobile, isAndroid } from './core/capabilities.js';
 import { icons, logoMark } from './components/icons.js';
@@ -25,6 +25,26 @@ const canvas = $('#scene');
 /* ---------- static decoration ---------- */
 document.querySelectorAll('[data-icon]').forEach((el) => el.insertAdjacentHTML('afterbegin', icons[el.dataset.icon]));
 $('[data-logo]').innerHTML = logoMark(38);
+
+/* ---------- menu data (edited from /admin) ---------- */
+try {
+  await loadMenu();
+  if (!menu.length) throw new Error('The menu is empty');
+} catch (err) {
+  console.error(err);
+  $('.start__title').textContent = 'Our menu is being updated';
+  $('.start__lead').textContent = 'Please refresh in a moment, or ask our staff for help.';
+  $('.start__primary').remove();
+  $('.start__note').remove();
+  throw err;
+}
+
+// Deep link from the admin panel: ?dish=<id> opens straight on that dish.
+{
+  const wanted = new URLSearchParams(location.search).get('dish');
+  const i = menu.findIndex((m) => m.id === wanted);
+  if (i > 0) store.index = i;
+}
 
 /* ---------- UI components ---------- */
 mountChips($('.chips'), store);
@@ -206,4 +226,4 @@ detectAR().then(configureForDevice);
 /* ---------- go ---------- */
 layout();
 showInViewer(0);
-preload(menu[1]);
+preload(menu[(store.index + 1) % menu.length]);
