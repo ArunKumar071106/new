@@ -15,9 +15,13 @@ const pdfPath = path.join(root, 'resume', 'Arun-Kumar-T-Resume.pdf');
 (async () => {
   const browser = await chromium.launch();
   const page = await browser.newPage();
-  await page.goto('file://' + htmlPath, { waitUntil: 'load' });
-  await page.evaluate(() => document.fonts.ready);
   await page.emulateMedia({ media: 'print' });
+  await page.goto('file://' + htmlPath, { waitUntil: 'load' });
+  // Load every bundled face and wait until all report "loaded", so the fit
+  // check measures the real font rather than a fallback.
+  await page.evaluate(() => Promise.all([...document.fonts].map(f => f.load().catch(() => {}))));
+  await page.waitForFunction(() => [...document.fonts].every(f => f.status === 'loaded'), null, { timeout: 10000 });
+  await page.evaluate(() => document.fonts.ready);
 
   // Fit check: the content inside the fixed-height A4 box must not overflow.
   const fit = await page.evaluate(() => {
@@ -30,7 +34,7 @@ const pdfPath = path.join(root, 'resume', 'Arun-Kumar-T-Resume.pdf');
       pageHeightPx: box.height,
       contentBottomPx: last.bottom - box.top,
       usableBottomPx: box.height - padBottom,
-      fontsLoaded: [...document.fonts].filter(f => f.status === 'loaded').map(f => f.family + ' ' + f.weight),
+      fontsLoaded: [...document.fonts].map(f => `${f.family} ${f.style} ${f.weight}: ${f.status}`),
     };
   });
   const spareMm = ((fit.usableBottomPx - fit.contentBottomPx) / 96) * 25.4;
