@@ -1,0 +1,11 @@
+{
+  "name": "resume",
+  "private": true,
+  "description": "Single-page A4, ATS-friendly resume (HTML/CSS) with PDF export",
+  "scripts": {
+    "pdf": "node scripts/build-pdf.js"
+  },
+  "devDependencies": {
+    "playwright": "^1.40.0"
+  }
+}

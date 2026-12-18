@@ -1,0 +1,53 @@
+#!/usr/bin/env node
+/**
+ * Renders resume/index.html to resume/Arun-Kumar-T-Resume.pdf with headless
+ * Chromium and checks that the content fits on exactly one A4 page.
+ *
+ *   npm run pdf
+ */
+const path = require('path');
+const { chromium } = require('playwright');
+
+const root = path.resolve(__dirname, '..');
+const htmlPath = path.join(root, 'resume', 'index.html');
+const pdfPath = path.join(root, 'resume', 'Arun-Kumar-T-Resume.pdf');
+
+(async () => {
+  const browser = await chromium.launch();
+  const page = await browser.newPage();
+  await page.goto('file://' + htmlPath, { waitUntil: 'load' });
+  await page.evaluate(() => document.fonts.ready);
+  await page.emulateMedia({ media: 'print' });
+
+  // Fit check: the content inside the fixed-height A4 box must not overflow.
+  const fit = await page.evaluate(() => {
+    const el = document.getElementById('resume');
+    const style = getComputedStyle(el);
+    const padBottom = parseFloat(style.paddingBottom);
+    const last = el.lastElementChild.getBoundingClientRect();
+    const box = el.getBoundingClientRect();
+    return {
+      pageHeightPx: box.height,
+      contentBottomPx: last.bottom - box.top,
+      usableBottomPx: box.height - padBottom,
+      fontsLoaded: [...document.fonts].filter(f => f.status === 'loaded').map(f => f.family + ' ' + f.weight),
+    };
+  });
+  const spareMm = ((fit.usableBottomPx - fit.contentBottomPx) / 96) * 25.4;
+  console.log('Fonts loaded:', fit.fontsLoaded.join(', ') || 'none');
+  console.log(`Space left above bottom margin: ${spareMm.toFixed(1)} mm`);
+  if (spareMm < 0) {
+    console.error('ERROR: content overflows the A4 page by ' + (-spareMm).toFixed(1) + ' mm');
+    process.exitCode = 1;
+  }
+
+  await page.pdf({
+    path: pdfPath,
+    format: 'A4',
+    printBackground: true,
+    preferCSSPageSize: true,
+    margin: { top: 0, right: 0, bottom: 0, left: 0 },
+  });
+  await browser.close();
+  console.log('Wrote', path.relative(root, pdfPath));
+})();
