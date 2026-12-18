@@ -3,14 +3,17 @@
  * Renders resume/index.html to resume/Arun-Kumar-T-Resume.pdf with headless
  * Chromium and checks that the content fits on exactly one A4 page.
  *
- *   npm run pdf
+ *   npm run pdf                      (builds resume/)
+ *   node scripts/build-pdf.js <folder> <file.pdf>
  */
 const path = require('path');
 const { chromium } = require('playwright');
 
 const root = path.resolve(__dirname, '..');
-const htmlPath = path.join(root, 'resume', 'index.html');
-const pdfPath = path.join(root, 'resume', 'Arun-Kumar-T-Resume.pdf');
+// Usage: node scripts/build-pdf.js [folder] [pdf-file-name]
+const folder = path.resolve(root, process.argv[2] || 'resume');
+const htmlPath = path.join(folder, 'index.html');
+const pdfPath = path.join(folder, process.argv[3] || 'Arun-Kumar-T-Resume.pdf');
 
 (async () => {
   const browser = await chromium.launch();
